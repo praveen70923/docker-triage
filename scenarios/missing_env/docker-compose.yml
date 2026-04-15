@@ -1,0 +1,7 @@
+services:
+  web:
+    image: python:3.11-slim
+    environment:
+      - APP_PORT=8080
+    command: python -c "import os, sys; db = os.environ.get('DATABASE_URL'); print('Starting app...'); print('Checking required environment variables...'); sys.exit(1) if not db else print('Connected to', db)"
+    restart: on-failure

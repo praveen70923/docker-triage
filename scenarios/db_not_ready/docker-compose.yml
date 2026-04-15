@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=myapp
+
+  web:
+    image: python:3.11-slim
+    environment:
+      - DATABASE_URL=postgresql://postgres:secret@db:5432/myapp
+    command: ["python", "-c", "import socket, sys, time; print('Starting app...'); print('Trying to connect to database...'); time.sleep(1); s = socket.socket(); s.settimeout(0.1); result = s.connect_ex(('db', 5432)); print('Connection refused: db:5432') if result != 0 else print('Connected!'); sys.exit(1) if result != 0 else sys.exit(0)"]
+    restart: "no"
